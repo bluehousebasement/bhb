@@ -44,9 +44,25 @@
   </ol>
   {{ end }}
 
-  {{ with .Params.ia }}
+  {{/* Media sections: each appears only if its Internet Archive identifier is in the front
+       matter (ia_audio, ia_video, ia_images; upload_session.sh prints these lines for you).
+       The older single "ia" key still works and is treated as audio. */}}
+  {{ with (.Params.ia_audio | default .Params.ia) }}
   <h2>Listen and download</h2>
   {{ partial "ia-player.html" (dict "id" . "height" 240) }}
+  {{ end }}
+
+  {{ with .Params.ia_video }}
+  <h2>Video</h2>
+  {{ partial "ia-player.html" (dict "id" . "height" 400) }}
+  {{ end }}
+
+  {{ with .Params.ia_images }}
+  <h2>Photos</h2>
+  <p class="links">
+    <a href="https://archive.org/details/{{ . }}">View the photos</a>
+    <a href="https://archive.org/download/{{ . }}/">Download the photos</a>
+  </p>
   {{ end }}
 </article>
 {{ end }}
