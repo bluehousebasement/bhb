@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1>Sessions</h1>
+<div class="prose"><p>{{ site.Params.description }}</p></div>
+{{/* Sessions come back newest first (Hugo's default order is by date, descending). */}}
+{{ $sessions := where site.RegularPages "Section" "sessions" }}
+{{ $pager := .Paginate $sessions }}
+{{ partial "ledger.html" (dict "pages" $pager.Pages "first" (eq $pager.PageNumber 1)) }}
+{{ partial "pager.html" $pager }}
+{{ end }}

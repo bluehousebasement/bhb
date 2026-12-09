@@ -1,0 +1,13 @@
+{{/* Internet Archive player plus download links, built from one identifier.
+     Pass: dict "id" "<identifier>" "height" <pixels, optional>.
+     loading="lazy" tells the browser to fetch the player only when it is near the
+     viewport, so it costs nothing until a visitor scrolls to it. */}}
+{{ $id := .id }}
+<div class="ia">
+  <iframe src="https://archive.org/embed/{{ $id }}" title="Audio player for {{ $id }}"
+          height="{{ .height | default 200 }}" loading="lazy" allowfullscreen></iframe>
+  <p class="links">
+    <a href="https://archive.org/download/{{ $id }}/">Download the files</a>
+    <a href="https://archive.org/details/{{ $id }}">Open on the Internet Archive</a>
+  </p>
+</div>

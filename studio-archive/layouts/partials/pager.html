@@ -1,0 +1,7 @@
+{{/* Newer/older links. Pass a Hugo pager. Renders nothing when everything fits on one page. */}}
+{{ if gt .TotalPages 1 }}
+<nav class="pager" aria-label="More sessions">
+  <span>{{ if .HasPrev }}<a rel="prev" href="{{ .Prev.URL }}">Newer sessions</a>{{ end }}</span>
+  <span>{{ if .HasNext }}<a rel="next" href="{{ .Next.URL }}">Older sessions</a>{{ end }}</span>
+</nav>
+{{ end }}

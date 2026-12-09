@@ -1,0 +1,2 @@
+{{/* Use inside any post:  {{< ia "identifier" >}}  or  {{< ia "identifier" 300 >}} (player height). */}}
+{{ partial "ia-player.html" (dict "id" (.Get 0) "height" (.Get 1)) }}

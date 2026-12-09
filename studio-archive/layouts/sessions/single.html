@@ -1,0 +1,52 @@
+{{/* One session: facts, cover, notes, tracklist, then the player and download links. */}}
+{{ define "head_extra" }}
+  {{ with .Resources.GetMatch "cover.*" }}<meta property="og:image" content="{{ (.Resize "1200x jpg q80").Permalink }}">{{ end }}
+{{ end }}
+
+{{ define "main" }}
+<article class="session">
+  <h1>{{ .Title }}</h1>
+
+  {{/* Each row appears only if the front matter provides it. */}}
+  <dl class="facts">
+    <dt>Recorded</dt>
+    <dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></dd>
+    {{ with .GetTerms "artists" }}
+    <dt>Artists</dt>
+    <dd>{{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}</dd>
+    {{ end }}
+    {{ with .Params.format }}<dt>Format</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.gear }}<dt>Gear</dt><dd>{{ . }}</dd>{{ end }}
+  </dl>
+
+  {{/* Cover art: the original stays in the folder; visitors get two small WebP sizes.
+       srcset lets the browser pick the smallest file that still looks sharp on its screen.
+       width/height reserve the space so the page doesn't jump while the image loads. */}}
+  {{ with .Resources.GetMatch "cover.*" }}
+  {{ $small := .Resize "480x webp q75" }}
+  {{ $large := .Resize "960x webp q75" }}
+  <figure class="cover">
+    <img src="{{ $large.RelPermalink }}"
+         srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 960w"
+         sizes="(min-width: 44rem) 41.5rem, 100vw"
+         width="{{ $large.Width }}" height="{{ $large.Height }}"
+         alt="{{ $.Params.coverAlt | default $.Title }}"
+         fetchpriority="high" decoding="async">
+  </figure>
+  {{ end }}
+
+  <div class="prose">{{ .Content }}</div>
+
+  {{ with .Params.tracks }}
+  <h2>Tracks</h2>
+  <ol class="tracks">
+    {{ range . }}<li><span>{{ .title }}</span>{{ with .length }}<span class="len">{{ . }}</span>{{ end }}</li>{{ end }}
+  </ol>
+  {{ end }}
+
+  {{ with .Params.ia }}
+  <h2>Listen and download</h2>
+  {{ partial "ia-player.html" (dict "id" . "height" 240) }}
+  {{ end }}
+</article>
+{{ end }}

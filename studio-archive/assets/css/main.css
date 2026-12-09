@@ -1,0 +1,79 @@
+/* main.css: tokens first, everything below reads from them.
+   Type is a system serif stack (Charter and friends): zero font downloads, fast first paint. */
+:root {
+  --paper: #e8e9e5;  /* cool concrete wall */
+  --ink:   #1c2330;  /* primary text */
+  --foam:  #4a5361;  /* secondary text, like dark acoustic foam */
+  --rule:  #b7bbbe;  /* separators */
+  --rec:   #c9302c;  /* the REC light: used only to mark the newest session */
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #15191f; --ink: #e3e5e0; --foam: #9aa3af; --rule: #2f3640; --rec: #e5584f; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.65 var(--serif); }
+
+/* One column, left aligned. Prose is capped near 65 characters per line for easy reading. */
+.wrap  { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+.prose { max-width: 36rem; }
+.prose p { margin: 0 0 1.1em; }
+
+a { color: inherit; text-decoration-color: var(--rule); text-decoration-thickness: .08em; text-underline-offset: .2em; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+h1, h2 { line-height: 1.15; letter-spacing: -.01em; margin: 0; }
+h1 { font-size: clamp(2rem, 5.5vw, 3rem); margin: 2.5rem 0 1rem; }
+h2 { font-size: 1.4rem; margin: 2.5rem 0 .75rem; }
+
+/* Header */
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+       gap: .5rem 1.5rem; padding-top: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
+.brand { font-weight: 700; text-decoration: none; }
+.bar nav { display: flex; gap: 1.25rem; font-size: 1rem; }
+.bar nav a { color: var(--foam); text-decoration: none; }
+.bar nav a:hover, .bar nav a[aria-current] { color: var(--ink); text-decoration: underline; }
+
+/* Session ledger: one dated row per session */
+.ledger, .terms, .tracks { list-style: none; margin: 2rem 0; padding: 0; }
+.ledger li, .terms li { border-top: 1px solid var(--rule); }
+.ledger li:last-child, .terms li:last-child { border-bottom: 1px solid var(--rule); }
+.ledger a { display: grid; grid-template-columns: 7rem 1fr auto; gap: .25rem 1.25rem; padding: .9rem 0; text-decoration: none; }
+.when  { color: var(--foam); font-size: .95rem; font-variant-numeric: tabular-nums; padding-top: .15rem; }
+.name  { display: block; font-weight: 700; font-size: 1.2rem; line-height: 1.3; }
+.who   { display: block; color: var(--foam); font-size: .95rem; }
+.count { color: var(--foam); font-size: .95rem; white-space: nowrap; }
+.ledger a:hover .name { text-decoration: underline; }
+.rec { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--rec); margin-right: .45rem; vertical-align: .05em; }
+.sr  { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.terms li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; }
+
+/* Session page */
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1.5rem; margin: 0 0 1.75rem; font-size: 1rem; }
+.facts dt { color: var(--foam); }
+.facts dd { margin: 0; }
+.cover { margin: 0 0 2rem; }
+.cover img { display: block; width: 100%; height: auto; }
+
+.tracks { counter-reset: t; max-width: 36rem; margin: 0 0 1rem; }
+.tracks li { counter-increment: t; display: flex; gap: 1rem; padding: .45rem 0; border-top: 1px solid var(--rule); }
+.tracks li::before { content: counter(t, decimal-leading-zero); color: var(--foam); font-variant-numeric: tabular-nums; }
+.tracks li span:first-child { flex: 1; }
+.tracks .len { color: var(--foam); font-variant-numeric: tabular-nums; }
+
+.ia iframe { display: block; width: 100%; border: 0; min-height: 140px; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: .9rem 0 0; }
+
+.pager { display: flex; justify-content: space-between; margin: 1.5rem 0; }
+.foot { margin-top: 4rem; padding-top: 1rem; padding-bottom: 2.5rem; border-top: 1px solid var(--rule); color: var(--foam); font-size: .95rem; }
+.foot p { margin: 0 0 .4rem; }
+
+/* Phones: the date moves onto its own line above the title */
+@media (max-width: 34rem) {
+  .ledger a { grid-template-columns: 1fr auto; }
+  .when { grid-column: 1 / -1; }
+}

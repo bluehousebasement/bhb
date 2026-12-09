@@ -1,0 +1,54 @@
+# hugo.toml: site-wide settings. Change the values marked CHANGE.
+baseURL      = "https://example.com/"      # CHANGE: your real address
+locale       = "en-US"
+timeZone     = "America/Los_Angeles"       # CHANGE if you are elsewhere; keeps dates from shifting a day
+title        = "Basement Sessions"         # CHANGE: your studio name
+enableRobotsTXT = true
+
+# Section list pages would just duplicate the home page, so skip building them.
+# Every page kind you disable is one less thing to render on each build.
+disableKinds = ["section"]
+
+# Browse-by-artist and browse-by-tag pages are generated from front matter.
+[taxonomies]
+  artist = "artists"
+  tag    = "tags"
+
+# The home page and tag pages show this many sessions per page.
+[pagination]
+  pagerSize = 40
+
+# Image processing for cover art (see layouts/sessions/single.html).
+# CatmullRom is a cubic filter: sharp downscaling at lower CPU cost than Lanczos.
+[imaging]
+  resampleFilter = "CatmullRom"
+[imaging.jpeg]
+  quality = 80
+[imaging.webp]
+  quality = 75
+
+# Keep processed images in Hugo's cache folder. The deploy workflow saves that folder
+# between runs, so only new covers get resized on later deploys.
+[caches.images]
+  dir = ':cacheDir/images'
+
+[params]
+  description = "Recordings from the basement studio. Each session has notes, a tracklist, and files you can stream or download for free."
+  footer = "Audio and images are hosted on the Internet Archive."
+
+[[menus.main]]
+  name = "Artists"
+  pageRef = "/artists"
+  weight = 10
+[[menus.main]]
+  name = "Tags"
+  pageRef = "/tags"
+  weight = 20
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 30
+
+# Fail early with a clear message if Hugo is too old for the settings above.
+[module.hugoVersion]
+  min = "0.163.0"

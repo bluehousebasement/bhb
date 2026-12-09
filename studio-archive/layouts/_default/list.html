@@ -1,0 +1,7 @@
+{{/* Used by artist and tag pages: a title, then the matching sessions. */}}
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ $pager := .Paginate .Pages }}
+{{ partial "ledger.html" (dict "pages" $pager.Pages "first" false) }}
+{{ partial "pager.html" $pager }}
+{{ end }}

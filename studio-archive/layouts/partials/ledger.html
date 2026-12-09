@@ -1,0 +1,13 @@
+{{/* A list of sessions as dated rows. Pass: dict "pages" <pages> "first" <bool>.
+     When "first" is true (page 1 of the home page), the top row gets the red REC dot. */}}
+<ul class="ledger">
+  {{ range $i, $s := .pages }}
+  <li>
+    <a href="{{ $s.RelPermalink }}">
+      <span class="when">{{ if and $.first (eq $i 0) }}<span class="rec"></span><span class="sr">Newest session. </span>{{ end }}<time datetime="{{ $s.Date.Format "2006-01-02" }}">{{ $s.Date.Format "2 Jan 2006" }}</time></span>
+      <span class="what"><span class="name">{{ $s.Title }}</span>{{ with $s.Params.artists }}<span class="who">{{ delimit . ", " }}</span>{{ end }}</span>
+      {{ with $s.Params.tracks }}<span class="count">{{ len . }} {{ if eq (len .) 1 }}track{{ else }}tracks{{ end }}</span>{{ end }}
+    </a>
+  </li>
+  {{ end }}
+</ul>
